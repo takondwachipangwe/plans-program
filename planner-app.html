@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Takondwa's Personal Planner</title>
+    <link rel="stylesheet" href="planner-styles.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">
+                        <span class="logo-icon">📅</span>
+                        <h1>Takondwa's Planner</h1>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="date-display">
+                        <span id="current-date"></span>
+                    </div>
+                    <div class="user-greeting">
+                        <span id="greeting-text">Good Day, Takondwa</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="view-tabs">
+            <button class="tab-btn active" data-view="day">
+                <span class="tab-icon">📆</span>
+                <span>Day View</span>
+            </button>
+            <button class="tab-btn" data-view="week">
+                <span class="tab-icon">📊</span>
+                <span>Week View</span>
+            </button>
+            <button class="tab-btn" data-view="month">
+                <span class="tab-icon">🗓️</span>
+                <span>Month View</span>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-container">
+            <!-- Day View -->
+            <div class="view-panel active" id="day-view">
+                <div class="view-header">
+                    <h2 id="day-view-title">Today's Schedule</h2>
+                    <button class="add-task-btn" id="add-day-task">
+                        <span>+</span> Add Task
+                    </button>
+                </div>
+                <div class="day-schedule">
+                    <div class="time-slots" id="day-time-slots">
+                        <!-- Time slots will be generated here -->
+                    </div>
+                    <div class="tasks-container" id="day-tasks">
+                        <!-- Tasks will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week View -->
+            <div class="view-panel" id="week-view">
+                <div class="view-header">
+                    <div class="week-navigation">
+                        <button class="nav-arrow" id="prev-week">←</button>
+                        <h2 id="week-view-title">This Week</h2>
+                        <button class="nav-arrow" id="next-week">→</button>
+                    </div>
+                    <button class="add-task-btn" id="add-week-task">
+                        <span>+</span> Add Task
+                    </button>
+                </div>
+                <div class="week-grid" id="week-grid">
+                    <!-- Week grid will be generated here -->
+                </div>
+            </div>
+
+            <!-- Month View -->
+            <div class="view-panel" id="month-view">
+                <div class="view-header">
+                    <div class="month-navigation">
+                        <button class="nav-arrow" id="prev-month">←</button>
+                        <h2 id="month-view-title">This Month</h2>
+                        <button class="nav-arrow" id="next-month">→</button>
+                    </div>
+                    <button class="add-task-btn" id="add-month-task">
+                        <span>+</span> Add Task
+                    </button>
+                </div>
+                <div class="month-calendar" id="month-calendar">
+                    <!-- Calendar will be generated here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Task Modal -->
+        <div id="task-modal" class="modal">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title">Add New Task</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <form id="task-form">
+                    <div class="form-group">
+                        <label>Task Title</label>
+                        <input type="text" id="task-title" placeholder="Enter task title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="task-description" rows="3" placeholder="Add details about this task..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="task-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Time</label>
+                            <input type="time" id="task-time">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Priority</label>
+                            <select id="task-priority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="task-category">
+                                <option value="work">Work</option>
+                                <option value="personal">Personal</option>
+                                <option value="health">Health</option>
+                                <option value="finance">Finance</option>
+                                <option value="education">Education</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Duration (minutes)</label>
+                        <input type="number" id="task-duration" min="0" placeholder="Optional">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" id="cancel-task">Cancel</button>
+                        <button type="submit" class="submit-btn">Save Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Task Details Modal -->
+        <div id="task-details-modal" class="modal">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="task-details-title">Task Details</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="task-details-content" id="task-details-content">
+                    <!-- Task details will be displayed here -->
+                </div>
+                <div class="task-details-actions">
+                    <button class="edit-btn" id="edit-task-btn">Edit</button>
+                    <button class="delete-btn" id="delete-task-btn">Delete</button>
+                    <button class="complete-btn" id="complete-task-btn">Mark Complete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="planner-script.js"></script>
+</body>
+</html>
+
+
+

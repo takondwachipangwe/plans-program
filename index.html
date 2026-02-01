@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>javris - Professional Plans & Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="main-title">javris</h1>
+                <p class="subtitle">Professional Plans & Portfolio</p>
+            </div>
+        </header>
+
+        <nav class="navigation">
+            <button class="nav-btn active" data-section="overview">Overview</button>
+            <button class="nav-btn" data-section="plans">Plans</button>
+            <button class="nav-btn" data-section="projects">Projects</button>
+            <button class="nav-btn" data-section="investments">Investments</button>
+            <button class="nav-btn" data-section="progress">Progress</button>
+            <button class="nav-btn" data-section="contact">Contact</button>
+        </nav>
+
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overview" class="content-section active">
+                <div class="welcome-card">
+                    <h2>Welcome</h2>
+                    <p class="formal-greeting">Good day. I am pleased to present my professional portfolio and strategic plans for your review.</p>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="projects-count">0</div>
+                            <div class="stat-label">Active Projects</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="plans-count">0</div>
+                            <div class="stat-label">Strategic Plans</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="users-count">1</div>
+                            <div class="stat-label">Active Users</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="total-savings">k</div>
+                            <div class="stat-label">Total Savings</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Plans Section -->
+            <section id="plans" class="content-section">
+                <h2 class="section-title">Strategic Plans</h2>
+                <div class="plans-container" id="plans-container">
+                    <!-- Plans will be dynamically loaded here -->
+                </div>
+                <button class="add-btn" id="add-plan-btn">+ Add New Plan</button>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="content-section">
+                <h2 class="section-title">Professional Projects</h2>
+                <div class="projects-container" id="projects-container">
+                    <!-- Projects will be dynamically loaded here -->
+                </div>
+                <button class="add-btn" id="add-project-btn">+ Add New Project</button>
+            </section>
+
+            <!-- Investments Section -->
+            <section id="investments" class="content-section">
+                <h2 class="section-title">Money Saving & Investments</h2>
+                
+                <div class="financial-summary">
+                    <div class="financial-card">
+                        <h3>Total Savings</h3>
+                        <div class="financial-amount" id="total-savings-display">K0.00</div>
+                        <p class="financial-subtitle">Accumulated Savings</p>
+                    </div>
+                    <div class="financial-card">
+                        <h3>Total Investments</h3>
+                        <div class="financial-amount" id="total-investments-display">k0.00</div>
+                        <p class="financial-subtitle">Active Investments</p>
+                    </div>
+                    <div class="financial-card">
+                        <h3>Combined Portfolio</h3>
+                        <div class="financial-amount" id="total-portfolio-display">k0.00</div>
+                        <p class="financial-subtitle">Total Financial Assets</p>
+                    </div>
+                </div>
+
+                <div class="investment-tabs">
+                    <button class="tab-btn active" data-tab="savings">Savings</button>
+                    <button class="tab-btn" data-tab="investments">Investments</button>
+                </div>
+
+                <div class="tab-content active" id="savings-tab">
+                    <div class="savings-container" id="savings-container">
+                        <!-- Savings will be dynamically loaded here -->
+                    </div>
+                    <button class="add-btn" id="add-savings-btn">+ Add New Savings Entry</button>
+                </div>
+
+                <div class="tab-content" id="investments-tab">
+                    <div class="investments-container" id="investments-container">
+                        <!-- Investments will be dynamically loaded here -->
+                    </div>
+                    <button class="add-btn" id="add-investment-btn">+ Add New Investment</button>
+                </div>
+
+                <div class="charts-grid" style="margin-top: 40px;">
+                    <div class="chart-card">
+                        <h3>Savings Over Time</h3>
+                        <canvas id="savings-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Investment Distribution</h3>
+                        <canvas id="investment-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section id="progress" class="content-section">
+                <h2 class="section-title">Progress Analytics</h2>
+                
+                <div class="progress-summary">
+                    <div class="progress-card">
+                        <h3>Overall Completion Rate</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="overall-progress"></div>
+                            </div>
+                            <span class="progress-percentage" id="overall-percentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Plans Status Distribution</h3>
+                        <canvas id="plans-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Projects Status Distribution</h3>
+                        <canvas id="projects-chart"></canvas>
+                    </div>
+                    <div class="chart-card full-width">
+                        <h3>Completion Timeline</h3>
+                        <canvas id="timeline-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="completed-plans">0</div>
+                        <div class="stat-label">Completed Plans</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="completed-projects">0</div>
+                        <div class="stat-label">Completed Projects</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="in-progress-items">0</div>
+                        <div class="stat-label">In Progress</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="pending-items">0</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="content-section">
+                <h2 class="section-title">Contact Information</h2>
+                <div class="contact-card">
+                    <div class="contact-item">
+                        <span class="contact-label">Name:</span>
+                        <span class="contact-value">javris</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Email:</span>
+                        <span class="contact-value">takondwa@Email.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Status:</span>
+                        <span class="contact-value">Available for Consultation</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Takondwa. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Modal for adding/editing plans -->
+    <div id="plan-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">Add New Plan</h2>
+            <form id="plan-form">
+                <div class="form-group">
+                    <label for="plan-title">Title:</label>
+                    <input type="text" id="plan-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="plan-description">Description:</label>
+                    <textarea id="plan-description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="plan-status">Status:</label>
+                    <select id="plan-status" required>
+                        <option value="pending">Pending</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="plan-deadline">Deadline:</label>
+                    <input type="date" id="plan-deadline">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Save Plan</button>
+                    <button type="button" class="cancel-btn" id="cancel-plan">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for adding/editing projects -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="project-modal-title">Add New Project</h2>
+            <form id="project-form">
+                <div class="form-group">
+                    <label for="project-name">Project Name:</label>
+                    <input type="text" id="project-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="project-description">Description:</label>
+                    <textarea id="project-description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="project-status">Status:</label>
+                    <select id="project-status" required>
+                        <option value="planning">Planning</option>
+                        <option value="development">Development</option>
+                        <option value="testing">Testing</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Save Project</button>
+                    <button type="button" class="cancel-btn" id="cancel-project">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for adding/editing savings -->
+    <div id="savings-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="savings-modal-title">Add New Savings Entry</h2>
+            <form id="savings-form">
+                <div class="form-group">
+                    <label for="savings-title">Title/Description:</label>
+                    <input type="text" id="savings-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="savings-amount">Amount (k0):</label>
+                    <input type="number" id="savings-amount" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="savings-date">Date:</label>
+                    <input type="date" id="savings-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="savings-category">Category:</label>
+                    <select id="savings-category" required>
+                        <option value="emergency">Emergency Fund</option>
+                        <option value="retirement">Retirement</option>
+                        <option value="vacation">Vacation</option>
+                        <option value="education">Education</option>
+                        <option value="house">House/Property</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Save Savings</button>
+                    <button type="button" class="cancel-btn" id="cancel-savings">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for adding/editing investments -->
+    <div id="investment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="investment-modal-title">Add New Investment</h2>
+            <form id="investment-form">
+                <div class="form-group">
+                    <label for="investment-name">Investment Name:</label>
+                    <input type="text" id="investment-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="investment-amount">Initial Amount (k0):</label>
+                    <input type="number" id="investment-amount" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="investment-current-value">Current Value (k0):</label>
+                    <input type="number" id="investment-current-value" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="investment-type">Investment Type:</label>
+                    <select id="investment-type" required>
+                        <option value="stocks">Stocks</option>
+                        <option value="bonds">Bonds</option>
+                        <option value="mutual-funds">Mutual Funds</option>
+                        <option value="real-estate">Real Estate</option>
+                        <option value="crypto">Cryptocurrency</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="investment-date">Date Acquired:</label>
+                    <input type="date" id="investment-date" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Save Investment</button>
+                    <button type="button" class="cancel-btn" id="cancel-investment">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
